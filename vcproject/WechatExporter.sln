@@ -10,25 +10,35 @@ EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|x64 = Debug|x64
+		Debug|ARM64 = Debug|ARM64
 		Debug|x86 = Debug|x86
 		Release|x64 = Release|x64
+		Release|ARM64 = Release|ARM64
 		Release|x86 = Release|x86
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
 		{F57219E8-8B1F-41E3-B553-03C1884E8E4D}.Debug|x64.ActiveCfg = Debug|x64
 		{F57219E8-8B1F-41E3-B553-03C1884E8E4D}.Debug|x64.Build.0 = Debug|x64
+		{F57219E8-8B1F-41E3-B553-03C1884E8E4D}.Debug|ARM64.ActiveCfg = Debug|ARM64
+		{F57219E8-8B1F-41E3-B553-03C1884E8E4D}.Debug|ARM64.Build.0 = Debug|ARM64
 		{F57219E8-8B1F-41E3-B553-03C1884E8E4D}.Debug|x86.ActiveCfg = Debug|Win32
 		{F57219E8-8B1F-41E3-B553-03C1884E8E4D}.Debug|x86.Build.0 = Debug|Win32
 		{F57219E8-8B1F-41E3-B553-03C1884E8E4D}.Release|x64.ActiveCfg = Release|x64
 		{F57219E8-8B1F-41E3-B553-03C1884E8E4D}.Release|x64.Build.0 = Release|x64
+		{F57219E8-8B1F-41E3-B553-03C1884E8E4D}.Release|ARM64.ActiveCfg = Release|ARM64
+		{F57219E8-8B1F-41E3-B553-03C1884E8E4D}.Release|ARM64.Build.0 = Release|ARM64
 		{F57219E8-8B1F-41E3-B553-03C1884E8E4D}.Release|x86.ActiveCfg = Release|Win32
 		{F57219E8-8B1F-41E3-B553-03C1884E8E4D}.Release|x86.Build.0 = Release|Win32
 		{C0637D9A-3C23-495C-B661-5FDCD2169583}.Debug|x64.ActiveCfg = Debug|x64
 		{C0637D9A-3C23-495C-B661-5FDCD2169583}.Debug|x64.Build.0 = Debug|x64
+		{C0637D9A-3C23-495C-B661-5FDCD2169583}.Debug|ARM64.ActiveCfg = Debug|ARM64
+		{C0637D9A-3C23-495C-B661-5FDCD2169583}.Debug|ARM64.Build.0 = Debug|ARM64
 		{C0637D9A-3C23-495C-B661-5FDCD2169583}.Debug|x86.ActiveCfg = Debug|Win32
 		{C0637D9A-3C23-495C-B661-5FDCD2169583}.Debug|x86.Build.0 = Debug|Win32
 		{C0637D9A-3C23-495C-B661-5FDCD2169583}.Release|x64.ActiveCfg = Release|x64
 		{C0637D9A-3C23-495C-B661-5FDCD2169583}.Release|x64.Build.0 = Release|x64
+		{C0637D9A-3C23-495C-B661-5FDCD2169583}.Release|ARM64.ActiveCfg = Release|ARM64
+		{C0637D9A-3C23-495C-B661-5FDCD2169583}.Release|ARM64.Build.0 = Release|ARM64
 		{C0637D9A-3C23-495C-B661-5FDCD2169583}.Release|x86.ActiveCfg = Release|Win32
 		{C0637D9A-3C23-495C-B661-5FDCD2169583}.Release|x86.Build.0 = Release|Win32
 	EndGlobalSection

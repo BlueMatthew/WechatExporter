@@ -13,9 +13,17 @@
       <Configuration>Debug</Configuration>
       <Platform>x64</Platform>
     </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|ARM64">
+      <Configuration>Debug</Configuration>
+      <Platform>ARM64</Platform>
+    </ProjectConfiguration>
     <ProjectConfiguration Include="Release|x64">
       <Configuration>Release</Configuration>
       <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|ARM64">
+      <Configuration>Release</Configuration>
+      <Platform>ARM64</Platform>
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
@@ -99,10 +107,23 @@
     <PlatformToolset>v141</PlatformToolset>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|ARM64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>$(DefaultPlatformToolset)</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>false</UseDebugLibraries>
     <PlatformToolset>v141</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|ARM64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>$(DefaultPlatformToolset)</PlatformToolset>
     <WholeProgramOptimization>true</WholeProgramOptimization>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
@@ -120,7 +141,13 @@
   <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
   </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|ARM64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
   <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|ARM64'">
     <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
@@ -129,6 +156,11 @@
     <IncludePath>$(ProjectDir)..\WechatExporterCmd;$(ProjectDir)..\WechatExporter\core;$(ProjectDir)..\releases\windows-libs\include;$(IncludePath)</IncludePath>
     <LibraryPath>$(ProjectDir)..\releases\windows-libs\x64\rel\lib;$(LibraryPath)</LibraryPath>
   </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|ARM64'">
+    <LinkIncremental>false</LinkIncremental>
+    <IncludePath>$(ProjectDir)..\WechatExporterCmd;$(ProjectDir)..\WechatExporter\core;$(ProjectDir)..\releases\windows-libs\include;$(IncludePath)</IncludePath>
+    <LibraryPath>$(ProjectDir)..\releases\windows-libs\arm64\rel\lib;$(LibraryPath)</LibraryPath>
+  </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <LinkIncremental>true</LinkIncremental>
   </PropertyGroup>
@@ -136,6 +168,11 @@
     <LinkIncremental>true</LinkIncremental>
     <IncludePath>$(ProjectDir)..\WechatExporterCmd;$(ProjectDir)..\WechatExporter\core;$(ProjectDir)..\releases\windows-libs\include;$(IncludePath)</IncludePath>
     <LibraryPath>$(ProjectDir)..\releases\windows-libs\x64\dbg\lib;$(LibraryPath)</LibraryPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|ARM64'">
+    <LinkIncremental>true</LinkIncremental>
+    <IncludePath>$(ProjectDir)..\WechatExporterCmd;$(ProjectDir)..\WechatExporter\core;$(ProjectDir)..\releases\windows-libs\include;$(IncludePath)</IncludePath>
+    <LibraryPath>$(ProjectDir)..\releases\windows-libs\arm64\dbg\lib;$(LibraryPath)</LibraryPath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
     <LinkIncremental>false</LinkIncremental>
@@ -169,6 +206,39 @@ xcopy "$(ProjectDir)..\WechatExporter\LICENSES"  "$(OutDir)LICENSES"  /Y /S /E /
 
 if not exist "$(OutDir)Dlls" mkdir "$(OutDir)Dlls"
 xcopy "$(ProjectDir)..\releases\windows-libs\x64\rel\bin\*.dll"  "$(OutDir)Dlls\"  /Y /D</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|ARM64'">
+    <ClCompile>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <DisableSpecificWarnings>4996;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+      <PrecompiledHeader>
+      </PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;_CONSOLE;NOMINMAX;_CRT_SECURE_NO_WARNINGS;CURL_STATICLIB;COMPILE_SDK;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>Shell32.lib;Ws2_32.lib;Wldap32.lib;Version.lib;Crypt32.lib;Urlmon.lib;Rpcrt4.lib;Bcrypt.lib;Iphlpapi.lib;Secur32.lib;SKP_Silk_FIX.lib;$(WxArm64Libs);%(AdditionalDependencies)</AdditionalDependencies>
+      <DelayLoadDLLs>libcrypto-3-arm64.dll;libssl-3-arm64.dll;libimobiledevice-1.0.dll;libplist-2.0.dll;libmp3lame.dll;iconv-2.dll;lzma.dll</DelayLoadDLLs>
+    </Link>
+    <PostBuildEvent>
+      <Command>if not exist "$(OutDir)res" mkdir "$(OutDir)res"
+xcopy "$(ProjectDir)..\WechatExporter\res"  "$(OutDir)res"  /Y /S /E /D
+
+xcopy "$(ProjectDir)..\WechatExporter\LICENSES"  "$(OutDir)LICENSES"  /Y /S /E /D /I
+
+if not exist "$(OutDir)Dlls" mkdir "$(OutDir)Dlls"
+xcopy "$(ProjectDir)..\releases\windows-libs\arm64\rel\bin\*.dll"  "$(OutDir)Dlls\"  /Y /D</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
@@ -210,6 +280,34 @@ xcopy "$(ProjectDir)..\WechatExporter\res"  "$(OutDir)res"  /Y /S /E /D
 if not exist "$(OutDir)Dlls" mkdir "$(OutDir)Dlls"
 xcopy "$(ProjectDir)..\releases\windows-libs\x64\dbg\bin\*.dll"  "$(OutDir)Dlls"  /Y /S /E /D
 xcopy "$(ProjectDir)..\releases\windows-libs\x64\dbg\bin\*.pdb"  "$(OutDir)Dlls\"  /Y /S /E /D</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|ARM64'">
+    <ClCompile>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <DisableSpecificWarnings>4996;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+      <PrecompiledHeader>
+      </PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>_DEBUG;_CONSOLE;NOMINMAX;_CRT_SECURE_NO_WARNINGS;CURL_STATICLIB;COMPILE_SDK;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>Shell32.lib;Ws2_32.lib;Wldap32.lib;Version.lib;Crypt32.lib;Urlmon.lib;Rpcrt4.lib;Bcrypt.lib;Iphlpapi.lib;Secur32.lib;SKP_Silk_FIX.lib;$(WxArm64Libs);%(AdditionalDependencies)</AdditionalDependencies>
+      <DelayLoadDLLs>libcrypto-3-arm64.dll;libssl-3-arm64.dll;libimobiledevice-1.0.dll;libplist-2.0.dll;libmp3lame.dll;iconv-2.dll;lzmad.dll</DelayLoadDLLs>
+    </Link>
+    <PostBuildEvent>
+      <Command>if not exist "$(OutDir)res" mkdir "$(OutDir)res"
+xcopy "$(ProjectDir)..\WechatExporter\res"  "$(OutDir)res"  /Y /S /E /D
+
+if not exist "$(OutDir)Dlls" mkdir "$(OutDir)Dlls"
+xcopy "$(ProjectDir)..\releases\windows-libs\arm64\dbg\bin\*.dll"  "$(OutDir)Dlls"  /Y /S /E /D
+xcopy "$(ProjectDir)..\releases\windows-libs\arm64\dbg\bin\*.pdb"  "$(OutDir)Dlls\"  /Y /S /E /D</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
