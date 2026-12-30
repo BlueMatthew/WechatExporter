@@ -21,7 +21,11 @@
 #include <google/protobuf/io/tokenizer.h>
 #include <google/protobuf/compiler/parser.h>
 // #include <google/protobuf/compiler/importer.h>
+#if defined(__has_include)
+#if __has_include(<google/protobuf/stubs/strutil.h>)
 #include <google/protobuf/stubs/strutil.h>
+#endif
+#endif
 #include <google/protobuf/text_format.h>
 
 #include "Utils.h"
